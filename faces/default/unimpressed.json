@@ -1,92 +1,49 @@
 {
- "description": "Half-closed eyes, a slow side glance. It has opinions.",
- "frames": [
-  {
-   "ms": 2400,
-   "shapes": [
-    {
-     "rect": [
-      32.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    },
-    {
-     "rect": [
-      78.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    },
-    {
-     "rect": [
-      0,
-      0,
-      128,
-      31
-     ],
-     "erase": true
-    }
-   ]
-  },
-  {
-   "ms": 900,
-   "shapes": [
-    {
-     "rect": [
-      26.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    },
-    {
-     "rect": [
-      72.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    },
-    {
-     "rect": [
-      0,
-      0,
-      128,
-      31
-     ],
-     "erase": true
-    }
-   ]
-  },
-  {
-   "ms": 140,
-   "shapes": [
-    {
-     "rect": [
-      26.0,
-      30,
-      30,
-      4
-     ],
-     "round": 2
-    },
-    {
-     "rect": [
-      72.0,
-      30,
-      30,
-      4
-     ],
-     "round": 2
-    }
-   ]
-  }
- ]
+  "description": "Half-closed eyes, a slow side glance. It has opinions.",
+  "frames": [
+    { "ms": 1500, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [36, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [26, 12, 32, 19], "erase": true },
+      { "rect": [27, 30, 30, 3] },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [80, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [70, 12, 32, 19], "erase": true },
+      { "rect": [71, 30, 30, 3] }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [40, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [26, 12, 32, 19], "erase": true },
+      { "rect": [27, 30, 30, 3] },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [84, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [70, 12, 32, 19], "erase": true },
+      { "rect": [71, 30, 30, 3] }
+    ] },
+    { "ms": 1500, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [44, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [26, 12, 32, 19], "erase": true },
+      { "rect": [27, 30, 30, 3] },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [88, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [70, 12, 32, 19], "erase": true },
+      { "rect": [71, 30, 30, 3] }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [40, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [26, 12, 32, 19], "erase": true },
+      { "rect": [27, 30, 30, 3] },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [84, 27, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [70, 12, 32, 19], "erase": true },
+      { "rect": [71, 30, 30, 3] }
+    ] },
+    { "ms": 140, "shapes": [
+      { "rect": [27, 40, 30, 4], "round": 2 },
+      { "rect": [71, 40, 30, 4], "round": 2 }
+    ] }
+  ]
 }

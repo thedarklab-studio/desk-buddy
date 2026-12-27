@@ -1,51 +1,45 @@
 {
- "description": "Big round eyes that pulse. It needs you.",
- "frames": [
-  {
-   "ms": 520,
-   "shapes": [
-    {
-     "rect": [
-      23.0,
-      10,
-      36,
-      44
-     ],
-     "round": 18
-    },
-    {
-     "rect": [
-      69.0,
-      10,
-      36,
-      44
-     ],
-     "round": 18
-    }
-   ]
-  },
-  {
-   "ms": 520,
-   "shapes": [
-    {
-     "rect": [
-      25.0,
-      13,
-      32,
-      38
-     ],
-     "round": 16
-    },
-    {
-     "rect": [
-      71.0,
-      13,
-      32,
-      38
-     ],
-     "round": 16
-    }
-   ]
-  }
- ]
+  "description": "Eyes wide open, pupils growing. It needs you.",
+  "frames": [
+    { "ms": 420, "shapes": [
+      { "rect": [24, 10, 36, 44], "round": 10 },
+      { "rect": [35, 25, 15, 15], "round": 7.5, "erase": true },
+      { "rect": [43, 27, 5, 5], "round": 2.5 },
+      { "rect": [68, 10, 36, 44], "round": 10 },
+      { "rect": [79, 25, 15, 15], "round": 7.5, "erase": true },
+      { "rect": [87, 27, 5, 5], "round": 2.5 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [24, 10, 36, 44], "round": 10 },
+      { "rect": [33, 23, 18, 18], "round": 9, "erase": true },
+      { "rect": [43, 25, 5, 5], "round": 2.5 },
+      { "rect": [68, 10, 36, 44], "round": 10 },
+      { "rect": [77, 23, 18, 18], "round": 9, "erase": true },
+      { "rect": [87, 25, 5, 5], "round": 2.5 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [24, 10, 36, 44], "round": 10 },
+      { "rect": [32, 22, 21, 21], "round": 10.5, "erase": true },
+      { "rect": [44, 25, 6, 6], "round": 3 },
+      { "rect": [68, 10, 36, 44], "round": 10 },
+      { "rect": [76, 22, 21, 21], "round": 10.5, "erase": true },
+      { "rect": [88, 25, 6, 6], "round": 3 }
+    ] },
+    { "ms": 520, "shapes": [
+      { "rect": [24, 10, 36, 44], "round": 10 },
+      { "rect": [30, 20, 24, 24], "round": 12, "erase": true },
+      { "rect": [43, 23, 7, 7], "round": 3.5 },
+      { "rect": [68, 10, 36, 44], "round": 10 },
+      { "rect": [74, 20, 24, 24], "round": 12, "erase": true },
+      { "rect": [87, 23, 7, 7], "round": 3.5 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [24, 10, 36, 44], "round": 10 },
+      { "rect": [32, 22, 20, 20], "round": 10, "erase": true },
+      { "rect": [43, 24, 6, 6], "round": 3 },
+      { "rect": [68, 10, 36, 44], "round": 10 },
+      { "rect": [76, 22, 20, 20], "round": 10, "erase": true },
+      { "rect": [87, 24, 6, 6], "round": 3 }
+    ] }
+  ]
 }

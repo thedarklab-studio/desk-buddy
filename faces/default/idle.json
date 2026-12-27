@@ -1,51 +1,141 @@
 {
- "description": "Calm, blinks now and then. This one is also built into the device.",
- "frames": [
-  {
-   "ms": 3200,
-   "shapes": [
-    {
-     "rect": [
-      26.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    },
-    {
-     "rect": [
-      72.0,
-      14,
-      30,
-      36
-     ],
-     "round": 10
-    }
-   ]
-  },
-  {
-   "ms": 140,
-   "shapes": [
-    {
-     "rect": [
-      26.0,
-      30,
-      30,
-      4
-     ],
-     "round": 2
-    },
-    {
-     "rect": [
-      72.0,
-      30,
-      30,
-      4
-     ],
-     "round": 2
-    }
-   ]
-  }
- ]
+  "description": "Big eyes with pupils. Looks around and blinks now and then. This one is also built into the device.",
+  "frames": [
+    { "ms": 2600, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [36, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [43, 28, 4, 4], "round": 2 },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [80, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [87, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 18], "round": 9 },
+      { "rect": [38, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [43, 29, 3, 3], "round": 1.5 },
+      { "rect": [71, 23, 30, 18], "round": 9 },
+      { "rect": [82, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [87, 29, 3, 3], "round": 1.5 }
+    ] },
+    { "ms": 90, "shapes": [
+      { "rect": [27, 30, 30, 4], "round": 2 },
+      { "rect": [71, 30, 30, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 18], "round": 9 },
+      { "rect": [38, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [43, 29, 3, 3], "round": 1.5 },
+      { "rect": [71, 23, 30, 18], "round": 9 },
+      { "rect": [82, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [87, 29, 3, 3], "round": 1.5 }
+    ] },
+    { "ms": 1700, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [36, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [43, 28, 4, 4], "round": 2 },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [80, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [87, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 50, "shapes": [
+      { "rect": [22, 13, 30, 38], "round": 10 },
+      { "rect": [27, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [34, 28, 4, 4], "round": 2 },
+      { "rect": [66, 13, 30, 38], "round": 10 },
+      { "rect": [71, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [78, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 1100, "shapes": [
+      { "rect": [18, 13, 30, 38], "round": 10 },
+      { "rect": [21, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [28, 28, 4, 4], "round": 2 },
+      { "rect": [62, 13, 30, 38], "round": 10 },
+      { "rect": [65, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [72, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 50, "shapes": [
+      { "rect": [24, 13, 30, 38], "round": 10 },
+      { "rect": [31, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [38, 28, 4, 4], "round": 2 },
+      { "rect": [68, 13, 30, 38], "round": 10 },
+      { "rect": [75, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [82, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 50, "shapes": [
+      { "rect": [31, 13, 30, 38], "round": 10 },
+      { "rect": [43, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [50, 28, 4, 4], "round": 2 },
+      { "rect": [75, 13, 30, 38], "round": 10 },
+      { "rect": [87, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [94, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 1100, "shapes": [
+      { "rect": [36, 13, 30, 38], "round": 10 },
+      { "rect": [51, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [58, 28, 4, 4], "round": 2 },
+      { "rect": [80, 13, 30, 38], "round": 10 },
+      { "rect": [95, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [102, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [33, 23, 30, 18], "round": 9 },
+      { "rect": [47, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [52, 29, 3, 3], "round": 1.5 },
+      { "rect": [77, 23, 30, 18], "round": 9 },
+      { "rect": [91, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [96, 29, 3, 3], "round": 1.5 }
+    ] },
+    { "ms": 90, "shapes": [
+      { "rect": [30, 30, 30, 4], "round": 2 },
+      { "rect": [74, 30, 30, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 18], "round": 9 },
+      { "rect": [38, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [43, 29, 3, 3], "round": 1.5 },
+      { "rect": [71, 23, 30, 18], "round": 9 },
+      { "rect": [82, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [87, 29, 3, 3], "round": 1.5 }
+    ] },
+    { "ms": 2200, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [36, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [43, 28, 4, 4], "round": 2 },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [80, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [87, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 18], "round": 9 },
+      { "rect": [38, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [43, 29, 3, 3], "round": 1.5 },
+      { "rect": [71, 23, 30, 18], "round": 9 },
+      { "rect": [82, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [87, 29, 3, 3], "round": 1.5 }
+    ] },
+    { "ms": 80, "shapes": [
+      { "rect": [27, 30, 30, 4], "round": 2 },
+      { "rect": [71, 30, 30, 4], "round": 2 }
+    ] },
+    { "ms": 120, "shapes": [
+      { "rect": [27, 13, 30, 38], "round": 10 },
+      { "rect": [36, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [43, 28, 4, 4], "round": 2 },
+      { "rect": [71, 13, 30, 38], "round": 10 },
+      { "rect": [80, 26, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [87, 28, 4, 4], "round": 2 }
+    ] },
+    { "ms": 80, "shapes": [
+      { "rect": [27, 30, 30, 4], "round": 2 },
+      { "rect": [71, 30, 30, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 18], "round": 9 },
+      { "rect": [38, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [43, 29, 3, 3], "round": 1.5 },
+      { "rect": [71, 23, 30, 18], "round": 9 },
+      { "rect": [82, 28, 9, 9], "round": 4.5, "erase": true },
+      { "rect": [87, 29, 3, 3], "round": 1.5 }
+    ] }
+  ]
 }

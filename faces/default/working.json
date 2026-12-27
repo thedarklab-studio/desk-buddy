@@ -1,51 +1,53 @@
 {
- "description": "Eyes down, scanning side to side. Something is being worked on.",
- "frames": [
-  {
-   "ms": 380,
-   "shapes": [
-    {
-     "rect": [
-      22.0,
-      34,
-      30,
-      12
-     ],
-     "round": 5
-    },
-    {
-     "rect": [
-      68.0,
-      34,
-      30,
-      12
-     ],
-     "round": 5
-    }
-   ]
-  },
-  {
-   "ms": 380,
-   "shapes": [
-    {
-     "rect": [
-      30.0,
-      34,
-      30,
-      12
-     ],
-     "round": 5
-    },
-    {
-     "rect": [
-      76.0,
-      34,
-      30,
-      12
-     ],
-     "round": 5
-    }
-   ]
-  }
- ]
+  "description": "Eyes down, reading from left to right. Something is being worked on.",
+  "frames": [
+    { "ms": 260, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [29, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [36, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [73, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [80, 35, 4, 4], "round": 2 }
+    ] },
+    { "ms": 200, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [33, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [40, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [77, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [84, 35, 4, 4], "round": 2 }
+    ] },
+    { "ms": 200, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [37, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [44, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [81, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [88, 35, 4, 4], "round": 2 }
+    ] },
+    { "ms": 200, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [40, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [47, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [84, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [91, 35, 4, 4], "round": 2 }
+    ] },
+    { "ms": 260, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [43, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [50, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [87, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [94, 35, 4, 4], "round": 2 }
+    ] },
+    { "ms": 60, "shapes": [
+      { "rect": [27, 23, 30, 28], "round": 10 },
+      { "rect": [36, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [43, 35, 4, 4], "round": 2 },
+      { "rect": [71, 23, 30, 28], "round": 10 },
+      { "rect": [80, 33, 13, 13], "round": 6.5, "erase": true },
+      { "rect": [87, 35, 4, 4], "round": 2 }
+    ] }
+  ]
 }
