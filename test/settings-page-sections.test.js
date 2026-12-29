@@ -12,7 +12,7 @@ const CHOICES = { facePacks: ['default', 'robot'], faces: ['idle', 'done'], icon
 
 test('the page has a part for the button, for what it shows, for scripts and for other programs', () => {
   const html = drawSettingsPage(SETTINGS, { choices: CHOICES, otherPrograms: ['some-tool'] });
-  for (const title of ['Button', 'Events', 'Scripts', 'Other programs']) assert.match(html, new RegExp(`<h2>${title}</h2>`));
+  for (const title of ['Button', 'Which face shows when', 'What he does', 'Other programs']) assert.match(html, new RegExp(`<h2>${title}</h2>`));
   assert.match(html, /<summary>Done<small>A face: done · &#34;Done&#34; · 6 s<\/small><\/summary>/);
   assert.match(html, /<h3>Focus timer<\/h3>.*Focus minutes/s);
   assert.match(html, /<h3>Some tool<\/h3>.*other-programs\/some-tool\/README\.md/s);
@@ -42,5 +42,5 @@ test('problems are listed at the top, and not at all when there are none', () =>
 
 test('a part with nothing in it is left out', () => {
   const html = drawSettingsPage({ facePack: 'default' });
-  for (const title of ['Button', 'Events', 'Scripts', 'Other programs']) assert.doesNotMatch(html, new RegExp(`<h2>${title}</h2>`));
+  for (const title of ['Button', 'Which face shows when', 'What he does', 'Other programs']) assert.doesNotMatch(html, new RegExp(`<h2>${title}</h2>`));
 });

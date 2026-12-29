@@ -10,6 +10,7 @@ const page = (events, icons, settingsPage, whatToTellYourAgent) => `<!doctype ht
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>desk buddy</title>
 <style>
   * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
   body { background: #131316; color: #e8e8ea; font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 32px 24px 80px; }
   main { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 560px); gap: 40px; justify-content: center; align-items: start; }
   #preview { position: sticky; top: 32px; text-align: center; }
@@ -38,6 +39,12 @@ const page = (events, icons, settingsPage, whatToTellYourAgent) => `<!doctype ht
   #answer { color: #c9c9cf; margin: 10px 0 0; min-height: 1.45em; }
   #settings h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #9a9aa3; margin: 30px 0 4px; font-weight: 600; }
   #settings > h2:first-child { font-size: 22px; text-transform: none; letter-spacing: 0; color: #fff; margin: 0 0 4px; }
+  #settings [data-panel] > h2:first-child { display: none; } /* the tab says it already */
+  #tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding: 4px; background: #1b1b1f; border: 1px solid #2a2a31; border-radius: 12px; }
+  #tabs button { flex: 1 1 auto; margin: 0; padding: 8px 12px; border: 0; background: none; color: #a9a9b2; font-weight: 600; white-space: nowrap; }
+  #tabs button:hover { color: #fff; }
+  #tabs button[aria-selected=true] { background: #34343d; color: #fff; }
+  @media (max-width: 480px) { #tabs { gap: 0; } #tabs button { padding: 8px 6px; font-size: 14px; } }
   #settings h3 { font-size: 16px; margin: 0 0 6px; }
   #settings .about { color: #9a9aa3; font-size: 13px; margin: 0 0 10px; }
   #settings-note { color: #9a9aa3; margin: 0 0 14px; }
@@ -47,7 +54,7 @@ const page = (events, icons, settingsPage, whatToTellYourAgent) => `<!doctype ht
   #problems { list-style: none; margin: 0 0 14px; padding: 12px 14px; background: #2a1414; border: 1px solid #6e2622; border-radius: 12px; color: #ffb4ab; }
   #problems li + li { margin-top: 8px; }
   .card, #settings details { background: #1b1b1f; border: 1px solid #2a2a31; border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; }
-  #settings > .setting { background: #1b1b1f; border: 1px solid #2a2a31; border-radius: 14px; padding: 12px 16px; margin: 0 0 10px; }
+  #settings [data-panel] > .setting { background: #1b1b1f; border: 1px solid #2a2a31; border-radius: 14px; padding: 12px 16px; margin: 0 0 10px; }
   #settings details { padding: 0; }
   #settings summary { cursor: pointer; padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; border-radius: 14px; }
   #settings summary small { font-weight: 400; color: #9a9aa3; font-size: 13px; text-align: right; }
@@ -78,7 +85,7 @@ ${drawPlaceForTheNewVersionNotice(whatToTellYourAgent)}
 <p id="name">connecting…</p>
 <p id="device"></p>
 <button id="the-button" title="Hold the mouse down to hold the button">The button</button> <span id="pressed"></span>
-<div id="try"><h2>Try an event</h2>
+<div id="try"><h2>Try what he shows</h2>
 <div class="with"><input id="text" placeholder="Text to send with it (optional)" maxlength="${MAX_TEXT_LENGTH}">
 <select id="icon"><option value="">No icon</option>${icons.map((icon) => `<option>${escapeForPage(icon)}</option>`).join('')}</select></div>
 <div>${events.map((event) => `<button data-event="${escapeForPage(event)}">${escapeForPage(event)}</button>`).join('')}<button data-event="idle">idle</button></div>

@@ -46,7 +46,7 @@ test('a saved press that cannot work is shown as it is, and says why next to it'
     return row.match(/<small class="warning">(.*?)<\/small>/)?.[1] ?? '';
   };
   assert.equal(says('new-video'), '&#34;New video&#34; does not listen for the button, so this press does nothing. Pick another.');
-  assert.equal(says('tea-timer'), '&#34;Tea timer&#34; is switched off, so this press does nothing. Switch it on under Scripts, or pick another.');
+  assert.equal(says('tea-timer'), '&#34;Tea timer&#34; is switched off, so this press does nothing. Switch it on under What he does, or pick another.');
   assert.equal(says('weather'), '&#34;Weather&#34; is on but not running, so this press does nothing. See the problems at the top.');
   assert.equal(says('ghost'), 'There is no script called &#34;ghost&#34;, so this press does nothing. Pick another.');
   assert.equal(says('waking'), '');

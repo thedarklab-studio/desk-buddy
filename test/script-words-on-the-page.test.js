@@ -9,7 +9,7 @@ import { readTheWordsOfTheScripts } from '../src/script-words.js';
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 const SHIPPED = JSON.parse(readFileSync(join(ROOT, 'settings.json'), 'utf8'));
 const WORDS = readTheWordsOfTheScripts(join(ROOT, 'scripts'), SHIPPED.scripts);
-const cards = (html) => html.split('<h2>Scripts</h2>')[1].split('<h2>')[0].split('<div class="card">').slice(1);
+const cards = (html) => html.split('<h2>What he does</h2>')[1].split('<h2>')[0].split('<div class="card">').slice(1);
 const cardCalled = (html, title) => cards(html).find((card) => card.startsWith(`<h3>${title}</h3>`));
 const labelsIn = (card) => [...card.matchAll(/<label[^>]*><span>(.*?)(?:<small>(.*?)<\/small>)?<\/span>/g)].map(([, label, hint]) => (hint ? [label, hint] : [label]));
 

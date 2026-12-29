@@ -113,7 +113,8 @@ double press and a hold each start:
 "button": { "shortPress": "focus-timer", "doublePress": "nothing", "hold": "nothing", "doublePressWithinSeconds": 0.4, "holdAfterSeconds": 1 }
 ```
 
-On the page each press offers "nothing" and the scripts that are switched
+On the page, pick the press under "Starts with" on a script's card, or open
+the Button tab: each press offers "nothing" and the scripts that are switched
 on and listen for the button. A press set to a script that cannot answer it
 says why, beside it. A `settings.json` from before that still has
 `"longHold"` and `"longHoldAfterSeconds"` keeps working: Problems tells you
@@ -333,7 +334,7 @@ show a line of text. Two come ready: `other-programs/claude-code/` and
 `other-programs/opencode/`. Each has a README with the steps to connect it.
 
 Each program with a line under `"otherPrograms"` in `settings.json` has a
-switch under Other programs on the page. Both change the same thing:
+switch under Programs on the page. Both change the same thing:
 
 ```json
 "otherPrograms": { "claude": { "on": false }, "opencode": { "on": true } }

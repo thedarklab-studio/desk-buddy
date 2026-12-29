@@ -39,6 +39,29 @@ export function changesWhenABoxChanges(path, value, valueOf) {
   return { changes: [{ path, value }, { path: ['events', event, opposite[0]], value: false }], note: opposite[1] };
 }
 
+/**
+ * What to save when a press is picked on a script's card. The press starts
+ * this script from now on, and its other presses start nothing. The note says
+ * so when that takes the press away from another script.
+ *   press           shortPress, doublePress, hold or nothing
+ *   button          { shortPress, ... } what each press starts now
+ *   titleOf(name)   what a script is called on the page
+ * Gives { changes: [{ path, value }], note }.
+ */
+export function changesWhenAScriptGetsAPress(script, press, button, titleOf) {
+  const NOTHING = 'nothing';
+  const before = button[press];
+  const toStartNothing = Object.keys(button).filter((other) => other !== press && button[other] === script);
+  const changes = toStartNothing.map((other) => ({ path: ['button', other], value: NOTHING }));
+  if (press === NOTHING) return { changes, note: '' };
+  const isTakenAway = before !== NOTHING && before !== script && !Object.keys(button).some((other) => other !== press && button[other] === before);
+  const note = isTakenAway ? 'No press starts "' + titleOf(before) + '" now.' : '';
+  return { changes: [...changes, { path: ['button', press], value: script }], note };
+}
+
+/** The tab to open: the one asked for, or the first when there is no such tab. */
+export const whichTabToOpen = (wanted, tabs) => (tabs.includes(wanted) ? wanted : tabs[0]);
+
 /** The value of a box as it is saved. An empty number box, or one that is not a number, gives null, which is refused: it is never taken as 0. */
 export function valueOfABox(kind, { value, checked }) {
   if (kind === 'yes-no') return checked;
@@ -50,6 +73,8 @@ export const SCRIPT_FOR_THE_PAGE = `
   ${changesWhenAPlaceIsSwitched}
   ${valueOfABox}
   ${changesWhenABoxChanges}
+  ${changesWhenAScriptGetsAPress}
+  const whichTabToOpen = ${whichTabToOpen};
   const settings = document.getElementById('settings');
   const newVersionPlace = document.getElementById('new-version-place');
   let newVersionNotice = newVersionPlace.innerHTML;
@@ -64,20 +89,31 @@ export const SCRIPT_FOR_THE_PAGE = `
   };
   const pathOf = (setting) => JSON.parse(setting.dataset.path);
 
+  let openTab = globalThis.location?.hash.slice(1); // so a reload keeps the tab, and a link can open one
+  function showTheTab(wanted) {
+    const names = [...settings.querySelectorAll('[data-tab]')];
+    openTab = whichTabToOpen(wanted, names.map((name) => name.dataset.tab));
+    for (const name of names) name.setAttribute('aria-selected', name.dataset.tab === openTab);
+    for (const panel of settings.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== openTab;
+  }
+
   async function showTheSettingsAsTheyAreNow() {
+    const tabWithFocus = document.activeElement?.dataset?.tab;
     const open = [...settings.querySelectorAll('details[open]')].map((details) => details.dataset.name);
     const page = await (await fetch('/')).text();
     const fresh = new DOMParser().parseFromString(page, 'text/html');
     settings.innerHTML = fresh.getElementById('settings').innerHTML;
     for (const details of settings.querySelectorAll('details')) details.open = open.includes(details.dataset.name);
     listenToTheBoxes();
+    showTheTab(openTab);
+    if (tabWithFocus) settings.querySelector('[data-tab="' + tabWithFocus + '"]')?.focus({ preventScroll: true });
     const freshNotice = fresh.getElementById('new-version-place').innerHTML;
     if (freshNotice !== newVersionNotice) newVersionPlace.innerHTML = freshNotice;
     newVersionNotice = freshNotice;
   }
 
   const valueOnThePage = (path) => {
-    const box = settings.querySelector('.setting[data-path="' + CSS.escape(JSON.stringify(path)) + '"] input');
+    const box = settings.querySelector('.setting[data-path="' + CSS.escape(JSON.stringify(path)) + '"] :is(input, select)');
     return box ? valueOfABox(box.closest('.setting').dataset.kind, box) : undefined;
   };
 
@@ -111,7 +147,18 @@ export const SCRIPT_FOR_THE_PAGE = `
     save(changes.map(({ option, value }) => ({ path: ['events', name, option], value })));
   }
 
+  function saveThePressOfAScript(script, press) {
+    const presses = ['shortPress', 'doublePress', 'hold'].map((name) => [name, valueOnThePage(['button', name])]).filter(([, value]) => value !== undefined);
+    const titleOf = (name) => settings.querySelector('[data-starts="' + CSS.escape(name) + '"]')?.closest('.card').querySelector('h3').textContent ?? name;
+    const { changes, note } = changesWhenAScriptGetsAPress(script, press, Object.fromEntries(presses), titleOf);
+    if (changes.length) save(changes, note);
+  }
+
   function listenToTheBoxes() {
+    for (const row of settings.querySelectorAll('[data-starts]')) {
+      const list = row.querySelector('select');
+      list.onchange = () => { if (list.value) saveThePressOfAScript(row.dataset.starts, list.value); };
+    }
     for (const setting of settings.querySelectorAll('.setting[data-path]')) {
       const input = setting.querySelector('input, select');
       if (input.dataset.place) continue;
@@ -131,5 +178,13 @@ export const SCRIPT_FOR_THE_PAGE = `
       }
     }
   }
+  settings.onclick = ({ target }) => {
+    if (!target.dataset.tab) return;
+    showTheTab(target.dataset.tab);
+    history.replaceState(null, '', '#' + openTab);
+  };
+  globalThis.onhashchange = () => showTheTab(location.hash.slice(1));
   listenToTheBoxes();
-  setInterval(() => { if (!settings.contains(document.activeElement)) showTheSettingsAsTheyAreNow(); }, 5000);`;
+  showTheTab(openTab);
+  const isChangingSomething = () => settings.contains(document.activeElement) && !document.activeElement.dataset.tab;
+  setInterval(() => { if (!isChangingSomething()) showTheSettingsAsTheyAreNow(); }, 5000);`;

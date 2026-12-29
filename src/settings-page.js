@@ -4,6 +4,8 @@ import { MAX_TEXT_LENGTH } from './draw-bottom-line.js';
 import { isGroupOfSettings } from './load-settings.js';
 import { inTheWordsOfTheScripts } from './script-words.js';
 import { SCRIPT_FOR_THE_PAGE } from './settings-page-in-the-browser.js';
+import { drawTheTabs } from './settings-tabs.js';
+import { drawWhatStartsAScript } from './what-starts-a-script.js';
 
 const MOST_CHARACTERS_IN_A_SCRIPT_SETTING = 500; // a link can be long
 const mostCharactersFor = (path) => (path[0] === 'scripts' ? MOST_CHARACTERS_IN_A_SCRIPT_SETTING : MAX_TEXT_LENGTH);
@@ -71,7 +73,7 @@ const SAFE_ON_A_PAGE = { '&': '&#38;', '<': '&lt;', '>': '&gt;', '"': '&#34;', "
 export const escapeForPage = (text) => String(text).replace(/[&<>"']/g, (character) => SAFE_ON_A_PAGE[character]);
 
 /** What a script is called on the page: the title in its own file, or its name in settings.json. */
-const titleOfAScript = (name, scriptWords = {}) => (ownsSetting(scriptWords, name) && scriptWords[name].title) || nameInPlainWords(name);
+export const titleOfAScript = (name, scriptWords = {}) => (ownsSetting(scriptWords, name) && scriptWords[name].title) || nameInPlainWords(name);
 
 const scriptsThatUseTheButton = ({ whatEachScriptDoesWithTheButton: doesWithTheButton }) => (doesWithTheButton
   ? [BUTTON_DOES_NOTHING, ...Object.keys(doesWithTheButton).filter((name) => doesWithTheButton[name] === 'uses the button')]
@@ -122,7 +124,7 @@ function whyThisPressDoesNothing(name, scripts, { whatEachScriptDoesWithTheButto
   if (!doesWithTheButton || typeof name !== 'string' || name === BUTTON_DOES_NOTHING) return '';
   const called = `"${titleOfAScript(name, scriptWords)}"`;
   if (!ownsSetting(scripts, name)) return `There is no script called "${name}", so this press does nothing. Pick another.`;
-  if (scripts[name]?.on !== true) return `${called} is switched off, so this press does nothing. Switch it on under Scripts, or pick another.`;
+  if (scripts[name]?.on !== true) return `${called} is switched off, so this press does nothing. Switch it on under What he does, or pick another.`;
   if (!doesWithTheButton[name]) return `${called} is on but not running, so this press does nothing. See the problems at the top.`;
   if (doesWithTheButton[name] === 'does not use the button') return `${called} does not listen for the button, so this press does nothing. Pick another.`;
   return '';
@@ -195,19 +197,24 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
   };
   const drawLastLog = (lastLog) => (lastLog ? `<p class="last-log">Said at ${lastLog.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}: ${escapeForPage(lastLog.text)}</p>` : '');
   const drawAbout = (about) => (about ? `<p class="about">${escapeForPage(about)}</p>` : '');
-  const drawScript = (name) => `<div class="card"><h3>${escapeForPage(titleOfAScript(name, scriptWords))}</h3>${drawAbout(scriptWords[name]?.about)}${drawLastLog(lastLogs[name])}${boxesOfAScript(boxesIn('scripts', name), scriptWords[name]).map(draw).join('')}</div>`;
+  const drawWhatStartsIt = (name) => drawWhatStartsAScript(name, settings.button, choices);
+  const drawScript = (name) => `<div class="card"><h3>${escapeForPage(titleOfAScript(name, scriptWords))}</h3>${drawAbout(scriptWords[name]?.about)}${drawLastLog(lastLogs[name])}${drawWhatStartsIt(name)}${boxesOfAScript(boxesIn('scripts', name), scriptWords[name]).map(draw).join('')}</div>`;
   const stepsToConnect = (folders) => folders.map((folder) => ` The steps to connect it are in other-programs/${escapeForPage(folder)}/README.md.`).join('');
   const drawOtherProgram = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">Switch it off and nothing it sends shows.${stepsToConnect(foldersOfTheProgram(name, otherPrograms))}</p>${boxesIn('otherPrograms', name).map(draw).join('')}</div>`;
   const foldersWithoutASwitch = otherPrograms.filter((folder) => !namesIn('otherPrograms').some((name) => foldersOfTheProgram(name, [folder]).length));
   const drawFolderWithoutASwitch = (folder) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(folder))}</h3><p class="about">It has no switch in settings.json, so what it sends shows.${stepsToConnect([folder])}</p></div>`;
   const section = (title, about, content) => (content ? `<h2>${title}</h2>${about ? `<p class="about">${about}</p>` : ''}\n${content}` : '');
+  const drawBoxesOf = (belongsHere) => groups.filter(belongsHere).map(drawGroup).join('\n');
+  const tabs = [
+    { id: 'what-he-does', name: 'What he does', content: section('What he does', 'Switch on what you want. Each one has its own settings.', namesIn('scripts').map(drawScript).join('\n')) },
+    { id: 'button', name: 'Button', content: section('Button', 'What each press does (if you connected a button to your buddy).', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '') },
+    { id: 'faces', name: 'Faces', content: drawBoxesOf((group) => group === '') + section('Which face shows when', 'What he shows when something happens. Open one to change it.', namesIn('events').map(drawEvent).join('')) },
+    { id: 'programs', name: 'Programs', content: section('Other programs', 'Programs that tell desk buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n')) },
+    { id: 'more', name: 'More', content: drawBoxesOf((group) => group !== '') },
+  ];
   return `<section id="settings"><h2>Settings</h2>
 <p id="settings-note">Change a value and it is saved in settings.json and used straight away.</p>
 ${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>${escapeForPage(inTheWordsOfTheScripts(`${about} ${text}`, scriptWords))}</li>`).join('')}</ul>` : ''}
-${groups.map(drawGroup).join('\n')}
-${section('Button', 'What each press does (if you connected a button to your buddy).', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
-${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}
-${section('Scripts', 'What desk buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
-${section('Other programs', 'Programs that tell desk buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n'))}
+${drawTheTabs(tabs)}
 </section><p id="settings-saved" role="status"></p><script>${SCRIPT_FOR_THE_PAGE}</script>`;
 }
